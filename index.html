@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-mode="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Levi · Designer gráfico</title>
+<meta name="claude:search" content="Portfólio do Levi, designer gráfico em Fortaleza. A capa é um pôster de vidro que quebra ao rolar, depois vêm uma área de trabalho com pastas, projetos de marca, serviços, processo, contato e uma folha para desenhar com a caneta. Tem páginas de portfólio, ilustrações em forma de caderno e sobre mim em estilo de feed.">
+<meta name="description" content="Levi, designer gráfico em Fortaleza. Identidades visuais e criativos para marcas que querem ser lembradas.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Levi · Designer gráfico">
+<meta property="og:description" content="Marcas impossíveis de ignorar. Do logo ao feed.">
+<meta property="og:image" content="https://contatolevisoares-spec.github.io/img/capa.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#DCDCD5">
+<link rel="icon" href="img/estrela.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/paginas.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="sym-logo"><path id="logoD" fill="currentColor" fill-rule="evenodd"/></symbol>
+    <symbol id="sym-star"><path id="starD" fill="currentColor"/></symbol>
+  </defs>
+  <defs id="defs"></defs>
+</svg>
+
+<div id="casa">
+<header class="nav" id="nav">
+  <a class="brand" href="#inicio" aria-label="Levi, início"><span data-logo></span></a>
+  <nav class="links" aria-label="Páginas"><a href="#portfolio">Portfólio</a><a href="#ilustracoes">Ilustrações</a><a href="#sobre">Sobre mim</a><a href="#contato">Contato</a></nav>
+  <div class="sp"></div>
+  <button class="ib" id="modeBtn" aria-label="Alternar dia e noite" title="Dia e noite"><span data-star></span></button>
+  <a class="pill wa" data-wa href="#contato"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>Falar comigo</a>
+  <button class="mbtn" id="menuBtn" aria-label="Abrir menu" aria-haspopup="dialog"><i></i><i></i></button>
+</header>
+
+<main>
+<!-- ============ INÍCIO: o vidro ============ -->
+<section class="hero" id="inicio" aria-label="Capa">
+  <div class="cpin">
+    <div class="behind" id="behind">
+      <div id="heroArtes" aria-hidden="true"></div>
+      <div class="bt" id="behindT"><span class="kicker">por trás do vidro</span><p id="porTras"></p></div>
+    </div>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <canvas id="fallback" aria-hidden="true"></canvas>
+    <img id="heroMe" src="img/levi.webp" alt="Levi sentado numa cadeira, de moletom preto e calça jeans" width="824" height="1500" fetchpriority="high">
+    <div id="heroUI">
+      <div class="hcopy" id="hcopy">
+        <p class="eyebrow" id="hEyebrow"></p>
+        <h1 id="hTitle"></h1>
+        <p class="hsub" id="hSub"></p>
+        <div class="ctas">
+          <a class="pill wa" data-wa href="#contato"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>Falar no WhatsApp</a>
+          <a class="pill ghost" href="#trabalhos">Ver trabalhos ↓</a>
+        </div>
+        <div class="note" id="heroNote"><svg width="50" height="44"><path d="M44 38C24 36 12 24 10 4M10 4l-6 11M10 4l9 9"/></svg><span>começa por aqui</span></div>
+      </div>
+    </div>
+    <div class="cue" id="cue"><i></i>role para quebrar o vidro</div>
+  </div>
+</section>
+
+<div class="ticker" id="ticker" aria-hidden="true"><div class="trow" id="t1"></div><div class="trow alt" id="t2"></div></div>
+
+<div class="flow" id="flow">
+  <svg class="line" id="line" aria-hidden="true"><path id="lineP"/></svg>
+
+  <section class="manifesto" id="manifesto" aria-label="Manifesto">
+    <div class="stick"><p class="words" id="words"></p></div>
+  </section>
+
+  <!-- ============ MEIO: a janela ============ -->
+  <section class="band tall trab" id="trabalhos">
+    <div class="wrap">
+      <span class="kicker" data-reveal>trabalhos</span>
+      <h2 data-reveal style="--d2:.08s">Entra, a casa é sua. Clica nas pastas.</h2>
+    </div>
+    <div class="frame" id="frame">
+      <div class="fbar">
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="tabs-top" role="tablist" aria-label="Abas">
+          <button class="tab on" role="tab" aria-selected="true" data-page="desk"><span data-star></span>área de trabalho</button>
+          <a class="tab" href="#portfolio">portfólio</a>
+          <a class="tab" href="#ilustracoes">ilustrações</a>
+          <a class="tab" href="#sobre">sobre-mim</a>
+          <button class="tab" role="tab" aria-selected="false" data-page="tools">ferramentas</button>
+        </div>
+      </div>
+      <div class="furl"><div class="url" id="url"></div></div>
+      <div class="screen" id="screen">
+        <div class="page on" data-page="desk">
+          <div class="wall"><span data-star></span></div>
+          <div class="icons" id="icons"></div>
+          <p class="hintTap">toca numa pasta</p>
+        </div>
+        <div class="page scroll-page" data-page="tools" data-lenis-prevent><div class="tools" id="toolsPage"></div></div>
+        <p class="recado" id="recado" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="vitrine" id="vitrine" aria-label="Projetos em destaque"></section>
+
+  <!-- ============ SERVIÇOS: a marca que muda ao vivo ============ -->
+  <section class="band" id="servicos">
+    <div class="wrap">
+      <span class="kicker" data-reveal>o que eu faço</span>
+      <h2 data-reveal style="--d2:.08s">A marca inteira, com o mesmo olhar.</h2>
+      <div class="frase" data-reveal style="--d2:.12s"><label for="nomeMarca">Se a sua marca fosse</label><input id="nomeMarca" maxlength="14" value="Sua Marca" autocomplete="off" spellcheck="false"><span>com</span><div class="ops" id="osim" role="group" aria-label="Símbolo"></div><span>em</span><div class="ops" id="ocor" role="group" aria-label="Cor"></div></div>
+      <div class="palco" id="palco">
+        <div class="cena c1 o1"><div class="g sm"><svg class="s" viewBox="0 0 100 100"><use/></svg></div><div class="nm" data-n></div><div class="et"><i style="background:var(--mt)"></i><i style="background:#0D0D10"></i><i style="background:#fff"></i></div><div class="cartao"><svg class="s" viewBox="0 0 100 100"><use/></svg><div class="nm" data-n></div></div></div>
+        <div class="cena c2 o2"><div class="post2 p1"><svg class="s" viewBox="0 0 100 100"><use/></svg><b>Chegou.</b></div><div class="post2 p2"><svg class="s" viewBox="0 0 100 100"><use/></svg><b>Guarda esse nome.</b></div></div>
+        <div class="cena c3 o3"><div class="site"><div class="br"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><div class="in"><div class="nav2"><svg class="s" viewBox="0 0 100 100"><use/></svg><span class="nm" data-n></span></div><h4>Oi, aqui é <span data-n></span>.</h4><u>Conhecer</u></div></div><div class="fone"><div class="big"><svg class="s" viewBox="0 0 100 100"><use/></svg></div><div class="nm" data-n></div><i></i><i></i></div></div>
+      </div>
+      <div class="leg">
+        <div class="o1"><h3>Identidade visual</h3><p>Logo e lettering, paleta e tipografia, manual de marca, papelaria e embalagem.</p><em>a base de tudo</em></div>
+        <div class="o2"><h3>Criativos</h3><p>Posts e carrosséis, anúncios, campanhas e lançamentos, templates para o time.</p><em>a marca em ação</em></div>
+        <div class="o3"><h3>UI/UX</h3><p>Sites e landing pages, apps e protótipos, fluxos e telas.</p><em>a marca na tela</em></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESSO ============ -->
+  <section class="processo" id="processo">
+    <div class="ppin" id="ppin"><div class="pw">
+      <h2><span class="kicker">como funciona</span>Quatro passos, sem mistério.</h2>
+      <div class="tx" id="tx"></div>
+      <div class="quadro" id="quadro" aria-hidden="true">
+        <div><div>
+          <div class="a fala cl" style="left:0;top:20px;width:330px">Tenho uma ideia, mas ela só existe na minha cabeça.</div>
+          <div class="a fala eu" style="right:0;top:140px">Boa. Desenha do seu jeito.</div>
+          <div class="a fala cl" style="left:0;top:226px;padding:20px 26px"><svg id="tosco" viewBox="-20 -20 1582 704" width="300" height="134" class="risco" stroke="currentColor" stroke-width="13"></svg></div>
+          <div class="a fala eu" style="right:0;top:416px">Já entendi tudo.</div>
+        </div></div>
+        <div><div>
+          <div class="a papel" style="left:70px;top:6px;width:450px;height:468px;transform:rotate(-3deg);padding:34px 38px">
+            <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:34px;letter-spacing:-.03em">Proposta</b><svg id="tosco2" viewBox="-20 -20 1582 704" width="104" height="46" class="risco" stroke="#0D0D10" stroke-width="22"></svg></div>
+            <div id="linhas"></div>
+            <svg class="risco a" style="left:210px;bottom:22px" width="200" height="66" viewBox="0 0 200 66" stroke="#004BED" stroke-width="5"><path data-tr=".72,.95" pathLength="1" d="M6 48C40 60 74 38 66 16 58 0 42 14 52 36 64 62 92 50 100 30 104 50 116 48 124 32 128 48 142 46 150 30 158 50 178 44 194 34"/></svg>
+          </div>
+        </div></div>
+        <div><div>
+          <div class="a papel" style="left:-6px;top:0;width:150px;height:112px;transform:rotate(-9deg)" id="v1"></div>
+          <div class="a papel" style="left:210px;top:-18px;width:150px;height:112px;transform:rotate(4deg)" id="v2"></div>
+          <div class="a papel" style="right:0;top:6px;width:150px;height:112px;transform:rotate(9deg)" id="v3"></div>
+          <div class="a papel" style="left:10px;top:130px;width:580px;height:330px"><svg id="cons" viewBox="-160 -170 1862 1060" width="580" height="330" fill="none"></svg></div>
+        </div></div>
+        <div><div id="entrega"></div></div>
+      </div>
+      <div class="passos" id="passos"></div>
+    </div></div>
+  </section>
+
+  <div class="faixa" id="faixa" aria-hidden="true"></div>
+
+  <!-- ============ DO RABISCO À MARCA ============ -->
+  <section class="band tall" id="antesdepois">
+    <div class="wrap">
+      <span class="kicker" data-reveal>do rabisco à marca</span>
+      <h2 data-reveal style="--d2:.08s">Arrasta e vê a ideia virar marca.</h2>
+      <div class="chips" id="baChips" role="group" aria-label="Marcas" data-reveal style="--d2:.12s"></div>
+      <div class="ba" id="ba" data-reveal style="--d2:.15s">
+        <div class="side before" id="baBefore"></div>
+        <div class="side after" id="baAfter"></div>
+        <div class="handle" id="handle"><button role="slider" aria-label="Comparar rabisco e marca" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="prova" aria-label="Marcas atendidas">
+    <div class="wrap proof">
+      <div data-reveal><div class="count" id="count">+0</div><p class="countLbl">marcas com o meu traço</p></div>
+      <div class="quotes" id="quotes"></div>
+    </div>
+    <div class="marq" data-reveal aria-hidden="true"><div class="mrow" id="mrow"></div></div>
+  </section>
+
+  <!-- ============ FIM: conversa e caneta ============ -->
+  <section class="band contact" id="contato">
+    <div class="bigletter" id="bigletter" aria-hidden="true"></div>
+    <h2>Bora tirar sua ideia do papel?</h2>
+    <p class="lead">Me conta o que você precisa. Respondo rápido, normalmente no mesmo dia.</p>
+    <div class="ctas center" id="redes"><a class="pill wa" data-wa href="#contato"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>Chamar no WhatsApp</a></div>
+    <form class="form" id="qform">
+      <label>Seu nome<input id="fNome" name="nome" required autocomplete="name"></label>
+      <label>O que você precisa<select id="fTipo" name="tipo"><option>Identidade visual</option><option>Criativos para redes</option><option>Identidade + criativos</option><option>UI/UX</option></select></label>
+      <label>Investimento<select id="fFaixa" name="faixa"><option>Ainda não sei</option><option>Até R$ 2 mil</option><option>R$ 2 a 5 mil</option><option>Acima de R$ 5 mil</option></select></label>
+      <button class="pill" type="submit">Montar mensagem</button>
+    </form>
+    <p class="out" id="qout" role="status"></p>
+  </section>
+
+  <section class="caneta" id="caneta" aria-label="Sua vez de desenhar">
+    <div class="cn-fundo" id="fundo" aria-hidden="true"></div>
+    <div class="cn-txt">
+      <h2>Agora é a sua vez.</h2>
+      <p>Desenha o que você tem na cabeça. Pode ser feio, rabisco é assim mesmo.</p>
+      <button class="pill" id="cnEnvia" type="button">Mandar pro Levi no WhatsApp</button>
+      <div class="cn-aviso" id="cnAviso" role="status"></div>
+    </div>
+    <div class="cn-folha" id="folha">
+      <div class="cn-area"><svg id="des" role="img" aria-label="Folha para desenhar"></svg><div class="cn-dica" id="cnDica"><svg id="cauda" width="250" height="120" viewBox="0 0 250 120"><path pathLength="1" d="M0 118C40 104 70 60 104 62 138 64 120 108 92 98 60 86 104 26 146 30 184 34 170 78 144 70 122 62 160 14 204 12"/></svg>rabisca aqui</div></div>
+      <div class="cn-barra">
+        <button type="button" class="cn-cor" data-t="ink" aria-pressed="true" aria-label="Caneta preta"><i style="--c:var(--ink)"></i></button>
+        <button type="button" class="cn-cor" data-t="blue" aria-pressed="false" aria-label="Caneta azul"><i style="--c:var(--blue)"></i></button>
+        <button type="button" class="cn-cor" data-t="star" aria-pressed="false" aria-label="Carimbo de estrela"><span data-star></span></button>
+        <button type="button" id="desf" disabled>desfazer</button><button type="button" id="limp" disabled>limpar</button>
+        <button type="button" class="cn-solta" id="solta" disabled>soltar no fundo</button>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+<footer><span id="fName"></span><span>Feito à mão</span><span id="fYear"></span></footer>
+<div class="mbar"><a class="pill wa" data-wa href="#contato"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>WhatsApp</a><a class="pill ghost" href="#portfolio">Portfólio</a></div>
+</div>
+
+<!-- ============ A JANELA ABERTA: as páginas ============ -->
+<div id="janela" class="janela" data-lenis-prevent hidden>
+  <div class="fbar">
+    <div class="dots"><button id="jFecha" aria-label="Fechar e voltar ao site" title="Fechar"></button><i></i><i></i></div>
+    <nav class="tabs-top" id="jAbas" aria-label="Páginas"></nav>
+    <button class="jx" id="jVolta">voltar ao site</button>
+  </div>
+  <div class="furl"><div class="url" id="jUrl"></div><button class="ib" id="modeBtn2" aria-label="Alternar dia e noite"><span data-star></span></button></div>
+  <div class="jcorpo" id="jCorpo" tabindex="-1"><main id="jConteudo"></main></div>
+</div>
+
+<dialog id="ver" class="ver" aria-label="Arte ampliada"></dialog>
+<dialog id="menu" class="menu" aria-label="Menu"></dialog>
+<dialog id="dlg" class="dlg" aria-label="Foto"></dialog>
+<input type="file" id="arq" accept="image/*" multiple hidden>
+<div class="msg" id="msg" role="status" hidden></div>
+<div class="cur" id="cur" aria-hidden="true"><span data-star></span><svg class="lap" viewBox="0 0 24 24"><path d="M2 22l1.6-5.6L16 4l4 4L7.600 20.400z"/><path d="M13.600 6.400l4 4"/></svg><b>abrir</b></div>
+
+<script src="conteudo.js"></script>
+<script src="js/medidas.js"></script>
+<script src="js/tracos.js"></script>
+<script src="js/marca.js"></script>
+<script src="js/lenis.min.js"></script>
+<script src="js/base.js"></script>
+<script src="js/inicio.js"></script>
+<script src="js/caneta.js"></script>
+<script src="js/paginas.js"></script>
+<script src="js/sobre.js"></script>
+<script src="js/capa.js"></script>
+<!-- guarda o que a pessoa digitou se a página atualizar dentro do Claude; fora dele não faz nada -->
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
