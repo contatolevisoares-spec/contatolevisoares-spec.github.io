@@ -34,8 +34,30 @@ window.SITE = {
     behance: null                      // endereço completo do seu perfil
   },
 
-  /* ---------- Capa ---------- */
+  /* ---------- Capa ----------
+     versao: 'cartaz' = os cartazes que se trocam · 'vidro' = o pôster de vidro que quebra
+
+     Cada cartaz:
+       foto       imagem já recortada, com fundo transparente. Manda qualquer foto que eu recorto
+       medida     largura e altura do arquivo
+       rosto      onde está o rosto na foto, em %: [centro na horizontal, centro na vertical, largura da cabeça]
+       cor        fundo: 'lilas', 'coral', 'azul', 'lima', 'papel' ou 'noite'
+       forma      elemento gigante atrás: 'estrela', 'flor', 'sorriso', 'olho', 'coracao', 'broto', 'laco', 'balao'
+       rabisco    'coroa', 'fone', 'oculos', 'ideia', 'raios' ou nada
+       nota       a frase escrita à mão do lado
+       copias     true = mais duas cópias da foto, uma de cada lado
+       firme      true = o elemento atrás não gira
+       giro e inclina  graus de rotação do nome e da foto
+     A ordem da lista é a ordem de aparecer. Pode ter quantos quiser. */
   hero: {
+    versao: 'cartaz',
+    tempo: 5200,                        // milésimos de segundo em cada cartaz
+    cartazes: [
+      { foto: 'img/levi.webp', medida: [824, 1500], rosto: [47.9, 12.3, 33.4], cor: 'lilas', forma: 'estrela', rabisco: 'coroa', corRabisco: 'lima', nota: 'a coroa é desenhada, o resto é real', giro: -4 },
+      { foto: 'img/levi-reticula.webp', medida: [1300, 1594], rosto: [41.6, 20.6, 37.5], cor: 'coral', forma: 'flor', rabisco: 'oculos', corRabisco: 'az', nota: 'direto da gráfica', giro: 3 },
+      { foto: 'img/levi-figurinha.webp', medida: [874, 1550], rosto: [48.1, 13.5, 31.5], copias: true, inclina: -5, cor: 'azul', forma: 'coracao', firme: true, rabisco: 'raios', corRabisco: 'lima', nota: 'figurinha repetida', giro: -3 },
+      { foto: 'img/levi.webp', medida: [824, 1500], rosto: [47.9, 12.3, 33.4], cor: 'noite', forma: 'olho', firme: true, rabisco: 'fone', corRabisco: 'coral', nota: 'ouvindo o seu briefing', giro: 2 }
+    ],
     eyebrow: 'Design gráfico · UI/UX · Identidade visual',
     titulo: 'Marcas impossíveis de ignorar. Do logo ao feed.',
     sub: 'Crio identidades visuais e criativos para marcas que querem ser lembradas, não só vistas.',

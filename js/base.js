@@ -109,6 +109,8 @@ if (fine) {
   document.addEventListener('pointerenter', () => document.body.classList.remove('semcur'));
 }
 
+root.classList.toggle('com-cartaz', S.hero.versao === 'cartaz');
+
 /* no ar e ainda sem nenhuma ilustração: os caminhos para o caderno não aparecem */
 root.classList.toggle('sem-caderno', noAr && !S.ilustracoes.some(x => x.estudo || x.final));
 

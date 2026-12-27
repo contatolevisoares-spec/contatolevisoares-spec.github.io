@@ -1,0 +1,81 @@
+/* Capa em cartazes. As medidas da foto partem do rosto: --hx e --hy dizem onde o centro
+   do rosto fica no cartaz e --hw o tamanho da cabeça. Qualquer foto nova se encaixa. */
+.com-cartaz .hero{height:100vh;height:100svh;min-height:600px;max-height:1100px}
+.com-cartaz .cpin{display:none}
+.cz{position:absolute;inset:0;container-type:size;overflow:hidden;background:var(--cb);color:var(--ct);--ax:0;--ay:0;--sy:0;transition:color .5s .15s}
+.cz-pilha{position:absolute;inset:0;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
+.cz-folha{position:absolute;inset:0;overflow:hidden;background:var(--cb);color:var(--ct);
+  --hw:min(30cqh,20cqw);--hx:54cqw;--hy:calc(9cqh + .66*var(--hw));--lw:min(60cqw,100cqh);--ly:calc(90cqh - var(--lw)*.43);--ge:0deg}
+.cz-folha>*{position:absolute}
+.cz-foto{rotate:var(--ge);transform-origin:calc(var(--rx)*100%) calc(var(--ry)*100%);pointer-events:none;max-width:none;height:auto;width:calc(var(--hw)/var(--rl));left:calc(var(--hx) - var(--rx)*var(--hw)/var(--rl));top:calc(var(--hy) - var(--ry)*var(--ar)*var(--hw)/var(--rl));translate:calc(var(--ax)*-16px) calc(var(--ay)*-8px + var(--sy)*.14px)}
+/* cópias da figurinha, uma de cada lado */
+.cz-copia{--hw:min(17cqh,12cqw)}.cz-copia.c1{--hx:31cqw;--hy:41cqh;--ge:-15deg}.cz-copia.c2{--hx:78cqw;--hy:38cqh;--ge:13deg}
+.cz-copia+.cz-foto~.cz-nota{top:calc(var(--hy) - var(--hw)*.52)}
+.cz-forma{width:calc(var(--hw)*3.1);aspect-ratio:1;left:calc(var(--hx) - var(--hw)*1.55);top:calc(var(--hy) - var(--hw)*1.3);color:var(--cf);--d:var(--cb);translate:calc(var(--ax)*26px) calc(var(--ay)*18px + var(--sy)*.3px)}
+.viva .cz-forma svg{animation:czroda 46s linear infinite}
+.firme .cz-forma svg{animation:none}
+@keyframes czroda{to{transform:rotate(360deg)}}
+.cz-risco{width:calc(var(--hw)*2.4);height:calc(var(--hw)*2.4);left:calc(var(--hx) - var(--hw)*1.2);top:calc(var(--hy) - var(--hw)*1.3);overflow:visible;fill:none;stroke:var(--cr);stroke-linecap:round;stroke-linejoin:round;pointer-events:none;translate:calc(var(--ax)*-20px) calc(var(--ay)*-11px + var(--sy)*.14px)}
+.cz-risco .ch{fill:color-mix(in srgb,var(--cr) 100%,transparent);fill-opacity:.94}
+/* o traço respira, como desenho animado quadro a quadro */
+.cz-risco g{opacity:0}.cz-risco .q0{opacity:1}
+.viva .cz-risco g{animation:cztreme .54s steps(1) infinite}.viva .cz-risco .q1{animation-delay:-.36s}.viva .cz-risco .q2{animation-delay:-.18s}
+@keyframes cztreme{0%{opacity:1}33.4%{opacity:0}}
+.cz-letra{width:var(--lw);aspect-ratio:1542/664;left:calc(50cqw - var(--lw)/2);top:var(--ly);color:var(--cl);rotate:var(--gl);pointer-events:none;translate:calc(var(--ax)*-46px) calc(var(--ay)*-22px - var(--sy)*.16px)}
+.cz-letra svg{display:block;width:100%;height:100%;overflow:visible}
+.cz-letra.adesivo svg{stroke:#fff;stroke-width:92;stroke-linejoin:round;paint-order:stroke}
+.cz-nota{margin:0;font:700 clamp(24px,2.1cqw,34px)/1 Caveat,cursive;max-width:9em;left:calc(var(--hx) + var(--hw)*1.05);top:calc(var(--hy) - var(--hw)*.1);rotate:-4deg;text-wrap:balance;background:#fff;color:#0D0D10;padding:.32em .6em .4em;border-radius:.3em}
+
+.cz-texto{position:absolute;left:max(3.4vw,18px);top:17cqh;z-index:3;width:min(25cqw,430px);pointer-events:none}
+.cz-texto>*{pointer-events:auto}
+.cz-olho{font-size:13px;font-weight:800;letter-spacing:.02em;margin:0 0 14px}
+.cz h1{font-size:clamp(28px,2.8cqw,50px);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:0 0 22px;text-wrap:balance}
+.cz-acao{display:flex;gap:10px;flex-wrap:wrap}
+.cz .pill{background:var(--ct);border-color:var(--ct);color:var(--cb);transition:background .5s,color .5s,border-color .5s,transform .25s}
+.cz .pill.ghost{background:none;color:var(--ct)}
+.cz-troca{position:absolute;right:max(2.6vw,14px);bottom:13cqh;z-index:3;display:flex;flex-direction:column;gap:2px}
+.cz-troca button{width:54px;height:54px;border:0;background:none;padding:11px;color:var(--ct);--d:var(--cb);border-radius:50%;opacity:.42;transition:opacity .3s,transform .45s cubic-bezier(.2,1.6,.4,1)}
+.cz-troca button[aria-pressed=true]{opacity:1;transform:scale(1.22)}
+@media (hover:hover){.cz-troca button:hover{opacity:1}}
+
+/* entrada: a forma cresce, a foto sobe, o nome cola e o rabisco aparece por último */
+.entra .cz-forma svg{scale:1}
+.entra .cz-forma{animation:czforma .9s .05s cubic-bezier(.2,1.3,.4,1) both}
+.entra .cz-foto{animation:czfoto .8s .12s cubic-bezier(.2,1.1,.35,1) both}
+.entra .cz-letra{animation:czcola .5s .5s cubic-bezier(.2,1.7,.4,1) both}
+.entra .cz-risco path{stroke-dasharray:1;animation:czrisca .7s .8s ease-out both}
+.entra .cz-risco .ch{animation:czrisca .7s .8s ease-out both,czenche .3s 1.3s both}
+.entra .cz-nota{animation:cznota .4s 1.25s both}
+@keyframes czforma{from{scale:.2;rotate:-50deg}}
+@keyframes czfoto{from{transform:translateY(38%)}}
+@keyframes czcola{from{scale:1.5;opacity:0}30%{opacity:1}}
+@keyframes czrisca{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes czenche{from{fill-opacity:0}}
+@keyframes cznota{from{opacity:0;transform:translateY(8px)}}
+
+/* o topo usa a cor do cartaz enquanto está em cima dele */
+.com-cartaz .nav:not(.solid){--ink:var(--czt,#0D0D10);--blue:var(--czt,#0D0D10);color:var(--czt,#0D0D10);--line:color-mix(in srgb,var(--czt,#0D0D10) 16%,transparent)}
+.com-cartaz .nav:not(.solid) .pill{color:var(--czb,#fff);background:var(--czt);border-color:var(--czt)}
+.com-cartaz .ticker{background:#D2EE62;color:#0D0D10}
+.com-cartaz .trow.alt{color:var(--az)}.com-cartaz .trow [data-star]{color:var(--az)}.com-cartaz .trow.alt [data-star]{color:#0D0D10}.com-cartaz .trow .s{--d:#D2EE62}.com-cartaz .trow span>i[style]{color:#0D0D10!important}
+
+@media (min-width:901px){.cz-bloco{display:none}}
+@media (max-width:900px){
+  .com-cartaz .hero{min-height:560px;max-height:none}
+  /* o texto mora num bloco preto, que continua a roupa da foto; o nome cola em cima da emenda */
+  .cz-folha{--ba:clamp(230px,33.5cqh,330px)}
+  .cz-folha{--hw:min(44cqw,calc((100cqh - var(--ba))*.40));--hx:51cqw;--hy:calc(92px + .6*var(--hw));--lw:min(94cqw,74cqh);--ly:calc(100cqh - var(--ba) - var(--lw)*.29)}
+  .cz-bloco{left:0;right:0;bottom:0;height:var(--ba);background:#0D0D10}
+  .cz-forma{width:calc(var(--hw)*2.9);left:calc(var(--hx) - var(--hw)*1.45);top:calc(var(--hy) - var(--hw)*1.2)}
+  .cz-nota,.cz-copia+.cz-foto~.cz-nota{font-size:22px;max-width:6em;left:12px;top:calc(var(--hy) + var(--hw)*.5)}
+  .cz-copia{--hw:min(27cqw,16cqh)}.cz-copia.c1{--hx:11cqw;--hy:27cqh}.cz-copia.c2{--hx:91cqw;--hy:24cqh}
+  .cz-texto{left:20px;right:20px;top:auto;bottom:20px;width:auto;color:#fff}
+  .cz h1{font-size:clamp(25px,7.3cqw,46px);margin-bottom:16px}
+  .cz-olho{display:none}
+  .cz .pill{min-height:48px;padding:0 20px;font-size:16px;background:#fff;border-color:#fff;color:#0D0D10}
+  .cz-troca{right:12px;bottom:20px;flex-direction:row;gap:0;--ct:#fff;--cb:#0D0D10}
+  .cz-troca button{width:46px;height:48px;padding:11px}
+  .com-cartaz .ticker{margin-top:0}
+}
+/* tela baixa: a frase escrita à mão sai para não disputar com o nome */
+@container (max-height:610px) and (max-width:900px){.cz-nota{display:none}}

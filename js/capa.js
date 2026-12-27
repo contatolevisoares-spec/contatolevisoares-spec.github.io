@@ -3,6 +3,7 @@
    quebra, as artes aparecem atrás e a foto fica. Sem WebGL, entra a versão 2D.
    A biblioteca só é carregada depois que a página já apareceu. */
 (async () => {
+  if (APP.S.hero.versao === 'cartaz') return;
   const HERO = window.HERO, { reduce } = APP;
   const canvas = document.getElementById('gl'), ui = document.getElementById('heroUI'), me = document.getElementById('heroMe');
   const heroEl = document.getElementById('inicio'), cue = document.getElementById('cue');
