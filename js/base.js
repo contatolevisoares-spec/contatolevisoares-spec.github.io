@@ -62,7 +62,7 @@ const ligaZap = (e = document) => $$('[data-wa]', e).forEach(a => {
   const fora = u => { a.href = u; if (!u.startsWith('mailto:')) { a.target = '_blank'; a.rel = 'noopener'; } };
   if (temZap) return fora(wa(C.mensagem));
   if (!noAr) { a.href = '#contato'; return; }
-  if (!outro || a.closest('#redes')) return a.remove();
+  if (!outro || a.closest('#redes') || a.matches('.zap')) return a.remove();
   fora(outro); a.lastChild.textContent = 'Falar comigo'; a.removeAttribute('data-wa');
 });
 ligaZap();

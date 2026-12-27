@@ -17,7 +17,7 @@ $('#fName').textContent = `${S.nome} · ${S.cidade}`; $('#fYear').textContent = 
 const logoPath = new Path2D(B.LOGO_D), starPath2D = new Path2D(B.STAR_D);
 function heroLayout(W, H) {
   const small = W < 760;
-  const mx = small ? 12 : Math.max(24, W * .06), mtop = small ? 72 : Math.max(86, H * .1), mbot = small ? 92 : Math.max(56, H * .09);
+  const mx = small ? 12 : Math.max(24, W * .06), mtop = small ? 72 : Math.max(86, H * .1), mbot = small ? 20 : Math.max(56, H * .09);
   const PW = W - 2 * mx, PH = H - mtop - mbot;
   let lt, star, me, ui;
   if (small) {
@@ -64,12 +64,14 @@ function drawArt(ctx, L, dpr, opaque, ox = 0, oy = 0) {
   }
 }
 
+/* a capa tem a altura da tela com as barras do navegador à mostra */
+const cpin = $('.cpin'), altoCapa = () => cpin.clientHeight || innerHeight;
 /* as quatro artes que ficam atrás do vidro, em volta do Levi */
 const behind = $('#behind'), behindT = $('#behindT'), hartes = $('#heroArtes');
 hartes.innerHTML = S.hero.artes.map(v => `<div class="hart">${img(v, { sizes: '(max-width:760px) 34vw, 22vw' })}</div>`).join('');
 const HA = $$('.hart', hartes);
 function posArtes() {
-  const W = innerWidth, H = innerHeight, small = W < 760;
+  const W = innerWidth, H = altoCapa(), small = W < 760;
   /* [centro x, centro y, largura] em fração da tela, e o giro */
   const lugar = small ? [[.17, .55, .27, -7], [.83, .47, .30, 6], [.15, .80, .25, 5], [.87, .76, .26, -6]]
                       : [[.875, .30, .155, 5], [.485, .175, .185, -5], [.885, .765, .165, -4], [.47, .855, .20, 4]];
@@ -91,7 +93,7 @@ function atras(q, resto = 0) {
 }
 
 function placeHeroCopy() {
-  const L = heroLayout(innerWidth, innerHeight), ui = $('#heroUI'), c = $('#hcopy'), me = $('#heroMe');
+  const L = heroLayout(innerWidth, altoCapa()), ui = $('#heroUI'), c = $('#hcopy'), me = $('#heroMe');
   ui.style.width = L.PW + 'px'; ui.style.height = L.PH + 'px';
   Object.assign(c.style, { left: L.ui.x + 'px', top: L.ui.y + 'px', width: L.ui.w + 'px' });
   $('#hSub').style.display = L.compact ? 'none' : ''; $('#heroNote').style.display = L.compact ? 'none' : '';
@@ -108,7 +110,7 @@ const meImg = $('#heroMe'), showMe = () => meImg.classList.add('on'); if (meImg.
 const fb = $('#fallback');
 function fallback() {
   if (window.__gl) return;
-  const L = placeHeroCopy(), d = Math.min(2, devicePixelRatio || 1); fb.style.display = 'block'; fb.width = innerWidth * d; fb.height = innerHeight * d;
+  const L = placeHeroCopy(), d = Math.min(2, devicePixelRatio || 1); fb.style.display = 'block'; fb.width = innerWidth * d; fb.height = altoCapa() * d;
   const x = fb.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); x.save(); x.beginPath();
   if (x.roundRect) x.roundRect(L.mx, L.mtop, L.PW, L.PH, 22); else x.rect(L.mx, L.mtop, L.PW, L.PH);
   x.clip(); drawArt(x, L, d, true, L.mx, L.mtop); x.restore();
@@ -161,8 +163,8 @@ const APPS = {
 };
 const ORDER = ['identidade', 'criativos', 'vetores', 'uiux', 'sobre', 'fora'];
 const screen = $('#screen'), desk = $('.page[data-page="desk"]');
-const vistos = new Set(memo.le('vistos', []));
-const botao = (k, d = 0) => `<button class="icon${vistos.has(k) ? ' visto' : ''}" data-open="${k}" style="--d2:${d}s">${APPS[k].ic}<span>${APPS[k].t}</span></button>`;
+const casa = $('#casa'), vistos = new Set(memo.le('vistos', []));
+const botao = (k, d = 0) => `<button class="icon${vistos.has(k) ? ' visto' : ''}" data-open="${k}" style="--d2:${d}s">${APPS[k].ic}<span>${APPS[k].t.replace(/([_-])/g, '$1<wbr>')}</span></button>`;
 $('#icons').innerHTML = ORDER.map((k, i) => botao(k, .15 + i * .06)).join('');
 const lixoBtn = document.createRange().createContextualFragment(botao('lixeira', .55)).firstChild; lixoBtn.classList.add('trash');
 const placeTrash = () => { (innerWidth <= 760 ? $('#icons') : desk).appendChild(lixoBtn); }; placeTrash();
@@ -196,8 +198,21 @@ const wins = new Map(); let z = 10, cas = 0;
 const front = w => { wins.delete(w.id); wins.set(w.id, w); w.el.style.zIndex = ++z; };
 function closeWin(id, foco) {
   const w = wins.get(id); if (!w) return; wins.delete(id); barra();
-  const a = w.el.animate(isMobile() ? [{ transform: 'translateY(0)' }, { transform: 'translateY(100%)' }] : [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(.92)' }], { duration: reduce ? 1 : 220, easing: 'ease-in', fill: 'forwards' });
+  const a = w.el.animate(w.fundo ? [{ transform: 'translateY(100%)' }] : [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(.92)' }], { duration: reduce ? 1 : 220, easing: 'ease-in', fill: 'forwards' });
+  if (w.fundo) { root.classList.remove('travado'); w.fundo.style.pointerEvents = 'none'; w.fundo.animate({ opacity: [1, 0] }, { duration: reduce ? 1 : 220, fill: 'forwards' }).onfinish = () => w.fundo.remove(); }
   a.onfinish = () => w.el.remove(); if (foco) $(`[data-open="${id}"]`, screen)?.focus({ preventScroll: true });
+}
+/* no celular a pasta abre como uma folha que sobe de baixo: fecha no ×, no fundo ou puxando */
+function sobeFolha(w) {
+  const { el, id } = w; el.classList.add('sobe'); w.fundo = document.createElement('div'); w.fundo.className = 'cobre'; casa.append(w.fundo, el); root.classList.add('travado');
+  w.fundo.onclick = () => closeWin(id, true); if (!reduce) w.fundo.animate({ opacity: [0, 1] }, 300);
+  for (const n of [w.fundo, el]) n.addEventListener('touchmove', e => { const b = e.target.closest('.wbody'); if (!b || b.scrollHeight <= b.clientHeight + 1 && !e.target.closest('.clist')) e.preventDefault(); }, { passive: false });
+  let y0 = null, dy = 0; const alca = [$('.grab', el), $('.wbar', el)];
+  alca.forEach(n => n.addEventListener('pointerdown', e => { if (e.target.closest('.x')) return; y0 = e.clientY; dy = 0; n.setPointerCapture(e.pointerId); }));
+  alca.forEach(n => n.addEventListener('pointermove', e => { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); el.style.transform = `translateY(${dy}px)`; }));
+  const solta = () => { if (y0 === null) return; y0 = null; if (dy > 80) closeWin(id, true); else { el.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 200, easing: 'ease-out' }); el.style.transform = ''; } };
+  alca.forEach(n => ['pointerup', 'pointercancel'].forEach(t => n.addEventListener(t, solta)));
+  el.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) closeWin(id); });
 }
 function openApp(id, from, sozinha) {
   const P = APPS[id]; if (!P) return;
@@ -214,7 +229,7 @@ function openApp(id, from, sozinha) {
   const el = document.createElement('section'); el.className = 'win'; el.setAttribute('aria-label', P.t);
   el.innerHTML = `<div class="grab"></div><div class="wbar">${P.ic}${P.t}<button class="x" aria-label="Fechar ${P.t}">×</button></div><div class="wbody" data-lenis-prevent>${RENDER[id]()}</div>`;
   if (!mob) Object.assign(el.style, { left: x + 'px', top: y + 'px', width: w + 'px', maxHeight: hh + 'px' });
-  desk.appendChild(el); const W0 = { id, el }; wins.set(id, W0); front(W0); barra();
+  const W0 = { id, el }; if (mob) sobeFolha(W0); else desk.appendChild(el); wins.set(id, W0); front(W0); barra();
   if (mob) el.animate([{ transform: 'translateY(100%)' }, { transform: 'translateY(0)' }], { duration: reduce ? 1 : 420, easing: 'cubic-bezier(.2,.9,.3,1)' });
   else {
     let ox = '50%', oy = '50%'; if (from) { const r = from.getBoundingClientRect(), s = screen.getBoundingClientRect(); ox = (r.left + r.width / 2 - s.left - x) + 'px'; oy = (r.top + r.height / 2 - s.top - y) + 'px'; }
@@ -227,7 +242,7 @@ function openApp(id, from, sozinha) {
   $('.x', el).onclick = e => { e.stopPropagation(); closeWin(id, true); };
   const bar = $('.wbar', el);
   bar.addEventListener('pointerdown', e => {
-    if (e.target.closest('.x') || isMobile()) return;
+    if (e.target.closest('.x') || W0.fundo) return;
     const sx = e.clientX, sy = e.clientY, bx = el.offsetLeft, by = el.offsetTop; bar.setPointerCapture(e.pointerId);
     const mv = ev => { el.style.left = clamp(bx + ev.clientX - sx, -w + 90, screen.clientWidth - 90) + 'px'; el.style.top = clamp(by + ev.clientY - sy, 0, screen.clientHeight - 50) + 'px'; };
     const up = () => { bar.removeEventListener('pointermove', mv); bar.removeEventListener('pointerup', up); bar.removeEventListener('pointercancel', up); };
@@ -279,18 +294,19 @@ comOlhos($('.palco')); comOlhos($('#osim'));
    ===================================================================== */
 const LG = B.LOGO_D;
 const PASSOS = [['Conversa', 'balao', 'Você me conta a ideia e o que precisa. Sem compromisso e sem jargão.', '30 minutos', 'var(--bg)', 'var(--ink)'], ['Proposta', 'seta', 'Escopo, prazo e investimento num documento simples de entender.', 'em até 2 dias', 'var(--lilas)', '#0D0D10'], ['Criação', 'lapis', 'Pesquisa, referências, experimentação e ajustes com você no meio do caminho.', 'a parte divertida', 'var(--lima)', '#0D0D10'], ['Entrega', 'estrela', 'Marca, arquivos e criativos prontos pra usar desde o primeiro dia.', 'e a gente comemora', 'var(--az)', '#fff']];
-$('#tx').innerHTML = PASSOS.map(p => `<div><h3>${p[0]}</h3><p>${p[2]}</p><em>${p[3]}</em></div>`).join('');
+$('#tx').innerHTML = PASSOS.map(p => `<div><h3>${p[0]}</h3><i class="pn">${desenho(p[1])}</i><p>${p[2]}</p><em>${p[3]}</em></div>`).join('');
+[$('#tx'), $('#quadro')].forEach(l => [...l.children].forEach((e, i) => { e.style.setProperty('--pf', PASSOS[i][4]); e.style.setProperty('--pt', PASSOS[i][5]); }));
 $('#passos').innerHTML = PASSOS.map((p, i) => `<button type="button" data-i="${i}" aria-label="${p[0]}">${desenho(p[1])}<span>${p[0]}</span></button>`).join('');
 const subs = LG.split(/(?=M)/).filter(Boolean);
 /* a versão torta do logo, como se o cliente tivesse desenhado */
 const { tosco, nos: NOS } = window.TRACOS;
 $('#tosco').innerHTML = `<path data-tr=".42,.8" pathLength="1" d="${tosco}"/>`; $('#tosco2').innerHTML = `<path d="${tosco}"/>`;
-$('#linhas').innerHTML = ['O que entra', 'Prazo', 'Investimento'].map((t, i) => `<div style="display:flex;gap:16px;align-items:center;margin-top:${i ? 24 : 34}px"><svg class="risco" width="46" height="46" viewBox="0 0 46 46" stroke-width="5"><rect x="4" y="4" width="38" height="38" rx="10" stroke="#0D0D1033" stroke-width="3"/><path data-tr="${.12 + i * .18},${.28 + i * .18}" pathLength="1" stroke="#004BED" d="M12 24L21 34 42 4"/></svg><div style="flex:1"><b style="font-size:20px">${t}</b><div style="height:9px;border-radius:9px;background:#0D0D1018;margin-top:7px;width:${[92, 56, 70][i]}%"></div></div></div>`).join('');
-const mini = (id, x) => $(id).innerHTML = `<svg viewBox="-150 -260 1842 1184" width="150" height="112" class="risco">${x}<path data-tr=".5,.6" pathLength="1" stroke="#FF6F50" stroke-width="46" d="M60 700C500 420 900 260 1500 -40"/></svg>`;
+$('#linhas').innerHTML = ['O que entra', 'Prazo', 'Investimento'].map((t, i) => `<div class="lin"><svg class="risco" viewBox="0 0 46 46" stroke-width="5"><rect x="4" y="4" width="38" height="38" rx="10" stroke="#0D0D1033" stroke-width="3"/><path data-tr="${.12 + i * .18},${.28 + i * .18}" pathLength="1" stroke="#004BED" d="M12 24L21 34 42 4"/></svg><div><b>${t}</b><i style="width:${[92, 56, 70][i]}%"></i></div></div>`).join('');
+const mini = (id, x) => $(id).innerHTML = `<svg viewBox="-150 -260 1842 1184" class="risco">${x}<path data-tr=".5,.6" pathLength="1" stroke="#FF6F50" stroke-width="46" d="M60 700C500 420 900 260 1500 -40"/></svg>`;
 mini('#v1', `<path d="${LG}" fill="#0D0D10" transform="skewX(-22) translate(120 0)"/>`); mini('#v2', `<path d="${LG}" stroke="#0D0D10" stroke-width="14"/>`); mini('#v3', `<path d="${tosco}" fill="#0D0D10" fill-rule="evenodd"/>`);
 const nos = NOS.map(([x, y]) => `<rect x="${x - 13}" y="${y - 13}" width="26" height="26" fill="#fff" stroke="#004BED" stroke-width="6"/>`).join('');
 $('#cons').innerHTML = `<g stroke="#004BED" stroke-width="3" stroke-dasharray="14 12" opacity=".55"><path d="M-160 0H1702M-160 332H1702M-160 664H1702M0 -170V890M771 -170V890M1542 -170V890"/><circle cx="480" cy="332" r="332"/><circle cx="1130" cy="332" r="332"/></g>${subs.map(d => `<path data-tr=".05,.7" pathLength="1" stroke="#0D0D10" stroke-width="9" d="${d}"/>`).join('')}<g data-op=".6,.75">${nos}</g><path data-op=".8,.98" d="${LG}" fill="#0D0D10" fill-rule="evenodd"/>`;
-$('#entrega').innerHTML = `<svg class="a" style="left:30px;top:70px;width:540px" viewBox="0 0 1542 664"><path fill="#fff" fill-rule="evenodd" d="${LG}"/></svg>` + [['logo.svg', 'laco', '#004BED', 10, 322, -7], ['manual.pdf', 'olho', '#0D0D10', 158, 340, 4], ['posts.fig', 'janela', 'var(--coral)', 306, 322, -3], ['papelaria.pdf', 'flor', '#004BED', 454, 338, 7]].map(([n, k, c, x, y, r], i) => `<div class="a arqv" data-cai="${.1 + i * .13}" style="left:${x}px;top:${y}px;--r:${r}deg"><span style="color:${c}">${desenho(k)}</span>${n}</div>`).join('') + [['sorriso', 'lima', 20, -10, 72], ['coracao', 'coral', 500, 0, 60], ['broto', 'lilas', 270, -26, 62]].map(([k, c, x, y, w], i) => `<div class="a" data-cai="${.55 + i * .1}" style="left:${x}px;top:${y}px;width:${w}px;height:${w}px;color:var(--${c});--d:var(--az);transition:transform .6s cubic-bezier(.2,1.6,.4,1);--r:${i * 9 - 9}deg">${desenho(k)}</div>`).join('');
+$('#entrega').innerHTML = `<svg class="lgo" viewBox="0 0 1542 664"><path fill="#fff" fill-rule="evenodd" d="${LG}"/></svg><div class="arqs">` + [['logo.svg', 'laco', '#004BED', -5], ['manual.pdf', 'olho', '#0D0D10', 3], ['posts.fig', 'janela', 'var(--coral)', -3], ['papelaria.pdf', 'flor', '#004BED', 5]].map(([n, k, c, r], i) => `<div class="arqv" data-cai="${.1 + i * .13}" style="--r:${r}deg"><span style="color:${c}">${desenho(k)}</span>${n}</div>`).join('') + '</div>' + [['sorriso', 'lima', 'left:0;top:-3%', 72], ['coracao', 'coral', 'right:3%;top:0', 60], ['broto', 'lilas', 'left:46%;top:-7%', 62]].map(([k, c, onde, w], i) => `<div class="enf" data-cai="${.55 + i * .1}" style="${onde};width:${w}px;height:${w}px;color:var(--${c});--r:${i * 9 - 9}deg">${desenho(k)}</div>`).join('');
 $$('#processo [data-tr]').forEach(p => p.style.strokeDasharray = '1');
 const ppin = $('#ppin'), quadro = $('#quadro'), tx = [...$('#tx').children], qs = [...quadro.children], pb = [...$('#passos').children];
 /* guarda os alvos de cada quadro uma vez só */
@@ -298,15 +314,22 @@ const alvos = qs.map(q => ({ tr: $$('[data-tr]', q).map(e => [e, ...e.dataset.tr
 let passo = -1, procAntes = -1;
 function rolaProcesso(P) {
   if (Math.abs(P - procAntes) < .0002) return; procAntes = P;
-  const p = P * 3.999, i = Math.floor(p), t = clamp((p - i) * 1.35 + (i ? 0 : .12)), q = alvos[i], f = (a, b) => clamp((t - a) / (b - a));
+  const p = P * 3.999, i = Math.floor(p), t = clamp((p - i) * 1.35 + (i ? 0 : .12)), q = alvos[i];
   if (i !== passo) { passo = i; ppin.style.setProperty('--pf', PASSOS[i][4]); ppin.style.setProperty('--pt', PASSOS[i][5]); [tx, qs, pb].forEach(l => l.forEach((e, k) => e.classList.toggle('on', k === i))); pb.forEach((b, k) => k === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')); }
   pb.forEach((b, k) => b.style.setProperty('--f', k < i ? 1 : k === i ? clamp(p - i).toFixed(3) : 0));
+  anima(q, t);
+}
+/* desenha um quadro do processo no ponto t, de 0 a 1 */
+function anima(q, t) {
+  const f = (a, b) => clamp((t - a) / (b - a));
   q.tr.forEach(([e, a, b]) => { const v = f(a, b); e.style.strokeDashoffset = 1 - v; e.style.opacity = v ? 1 : 0; });
   q.op.forEach(([e, a, b]) => e.style.opacity = f(a, b));
   q.fala.forEach((e, k) => e.classList.toggle('v', t > [.05, .24, .4, .84][k]));
   q.cai.forEach(([e, a]) => e.style.transform = t > a ? 'rotate(var(--r))' : 'translateY(-70px) scale(0)');
 }
-const medeQ = () => { if (quadro.clientWidth) quadro.style.setProperty('--z', Math.min(1.25, quadro.clientWidth / 630, quadro.clientHeight / 520).toFixed(3)); };
+/* no celular e no tablet em pé não há tela presa: cada quadro anda conforme aparece */
+const emFila = () => innerWidth <= 900;
+const medeQ = () => { if (!emFila() && quadro.clientWidth) quadro.style.setProperty('--z', Math.min(1.25, quadro.clientWidth / 630, quadro.clientHeight / 520).toFixed(3)); };
 new ResizeObserver(medeQ).observe(quadro);
 $('#passos').onclick = e => { const b = e.target.closest('button'); if (b) rolar(M.proc.t + (M.proc.h - M.H) * (+b.dataset.i + .72) / 4); };
 comOlhos($('#passos')); comOlhos($('#entrega'));
@@ -336,8 +359,13 @@ $('#baChips').addEventListener('click', e => { const b = e.target.closest('[data
 const setBA = v => { baX = clamp(v, 2, 98); ba.style.setProperty('--x', baX + '%'); hb.setAttribute('aria-valuenow', Math.round(baX)); };
 const baMove = e => { const r = ba.getBoundingClientRect(); setBA((e.clientX - r.left) / r.width * 100); };
 if (BA.length) showBA(0); else $('#antesdepois').hidden = true;
-hb.addEventListener('pointerdown', e => { baTouched = true; hb.setPointerCapture(e.pointerId); const up = () => { hb.removeEventListener('pointermove', baMove); hb.removeEventListener('pointerup', up); hb.removeEventListener('pointercancel', up); }; hb.addEventListener('pointermove', baMove); hb.addEventListener('pointerup', up); hb.addEventListener('pointercancel', up); });
-ba.addEventListener('click', e => { if (!e.target.closest('.handle')) { baTouched = true; baMove(e); } });
+ba.addEventListener('pointerdown', e => {
+  if (e.button) return; const daAlca = !!e.target.closest('.handle'), x0 = e.clientX; let vai = daAlca; baTouched = true;
+  const mv = ev => { if (!vai && Math.abs(ev.clientX - x0) > 6) { vai = true; try { ba.setPointerCapture(e.pointerId); } catch { /* o dedo já saiu */ } } if (vai) baMove(ev); };
+  const fim = () => ['pointermove', 'pointerup', 'pointercancel'].forEach((n, k) => ba.removeEventListener(n, k ? fim : mv));
+  ba.addEventListener('pointermove', mv); ba.addEventListener('pointerup', fim); ba.addEventListener('pointercancel', fim); if (daAlca) ba.setPointerCapture(e.pointerId);
+});
+ba.addEventListener('click', e => { if (!e.target.closest('.handle')) baMove(e); });
 hb.addEventListener('keydown', e => { const d = { ArrowLeft: -5, ArrowRight: 5 }[e.key]; if (d) { baTouched = true; setBA(baX + d); e.preventDefault(); } });
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); if (reduce) return; const t0 = performance.now(); const f = t => { if (baTouched) return; const k = clamp((t - t0) / 2400); setBA(50 + Math.sin(k * Math.PI * 2) * 28); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); } }, { threshold: .5 }).observe(ba);
 
@@ -370,6 +398,7 @@ function catmull(p) {
   return d;
 }
 function buildLine() {
+  if (emFila()) { lineLen = 0; return; }
   const W = flow.clientWidth, Hf = flow.offsetHeight, small = W < 760, L = small ? 5 : Math.max(20, W * .022), amp = small ? 6 : 46;
   line.setAttribute('viewBox', `0 0 ${W} ${Hf}`); line.style.height = Hf + 'px';
   const pts = [[L, 0]];
@@ -391,11 +420,11 @@ let lenis = null;
 if (window.Lenis && !reduce) lenis = new Lenis({ lerp: .1, smoothWheel: true, wheelMultiplier: 1 });
 APP.lenis = lenis;
 const M = { H: innerHeight }, antes = {}, sm = { frame: 0, proc: 0, big: 0, line: 0 };
-const nav = $('#nav'), t1 = $('#t1'), t2 = $('#t2'), frame = $('#frame'), casa = $('#casa');
+const nav = $('#nav'), t1 = $('#t1'), t2 = $('#t2'), frame = $('#frame');
 const doc = e => { let t = 0; for (let n = e; n; n = n.offsetParent) t += n.offsetTop; return { t, h: e.offsetHeight }; };
 function mede() {
   M.H = innerHeight; M.ticker = doc($('#ticker')); M.man = doc($('#manifesto')); M.frame = doc(frame); M.vit = doc($('#vitrine')); M.vtop = vcards.map(c => c.offsetHeight);
-  M.heroi = $('#inicio').offsetHeight; M.proc = doc($('#processo')); M.big = doc($('#bigletter')); M.flow = doc(flow); M.can = doc($('#caneta')); M.w1 = t1.scrollWidth / 4; M.w2 = t2.scrollWidth / 4;
+  M.heroi = $('#inicio').offsetHeight; M.proc = doc($('#processo')); M.quad = qs.map(q => emFila() ? doc(q) : null); alvos.forEach(a => a.t = -1); M.big = doc($('#bigletter')); M.flow = doc(flow); M.can = doc($('#caneta')); M.w1 = t1.scrollWidth / 4; M.w2 = t2.scrollWidth / 4;
   Object.keys(antes).forEach(k => delete antes[k]); procAntes = -1;
 }
 function rolar(y, ms = 1.2) { if (lenis) lenis.scrollTo(y, { duration: ms, force: true }); else scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); }
@@ -403,8 +432,8 @@ function irPara(id, direto) {
   const t = $(id); if (!t) return; const y = id === '#inicio' ? 0 : doc(t).t - (id === '#trabalhos' ? 10 : 0);
   if (direto) { if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo(0, y); } else rolar(y, 1.4);
 }
-/* a barra do celular sai da frente na caneta, no processo e com uma pasta aberta */
-function barra() { casa.classList.toggle('some-mbar', !!(antes.folha || antes.noProc || (isMobile() && wins.size))); }
+/* o botão de conversa sai da frente na capa, na caneta e com uma pasta aberta */
+function barra() { casa.classList.toggle('some-zap', !!(antes.capa || antes.folha || (isMobile() && wins.size))); }
 let lastY = scrollY, vel = 0, off1 = 0, off2 = 0, prevT = performance.now();
 const perto = (m, y, folga = 0) => y + M.H > m.t - folga && y < m.t + m.h + folga;
 const muda = (k, v, passo = .0008) => { if (antes[k] !== undefined && Math.abs(antes[k] - v) < passo) return false; antes[k] = v; return true; };
@@ -414,26 +443,27 @@ function loop(t) {
   if (lenis) lenis.raf(t);
   const dt = Math.min(.05, (t - prevT) / 1000), H = M.H, y = scrollY, k = reduce ? 1 : 1 - Math.exp(-dt * 9); prevT = t;
   vel += ((y - lastY) / Math.max(dt, .001) - vel) * .1; lastY = y;
-  const solido = y > M.heroi - 70; if (antes.nav !== solido) { antes.nav = solido; nav.classList.toggle('solid', solido); }
+  const solido = y > (emFila() ? 24 : M.heroi - 70); if (antes.nav !== solido) { antes.nav = solido; nav.classList.toggle('solid', solido); }
+  const naCapa = y < M.heroi * .6; if (antes.capa !== naCapa) { antes.capa = naCapa; barra(); }
   const naFolha = y + H > M.can.t + H * .35; if (antes.folha !== naFolha) { antes.folha = naFolha; barra(); }
-  const noProc = y > M.proc.t - H * .3 && y < M.proc.t + M.proc.h - H * .6; if (antes.noProc !== noProc) { antes.noProc = noProc; barra(); }
   if (!reduce && perto(M.ticker, y, 60)) {
     const sp = 55 + Math.min(900, Math.abs(vel)) * .45; off1 -= sp * dt; off2 += sp * dt;
     if (M.w1) t1.style.transform = `translate3d(${(off1 % M.w1).toFixed(1)}px,0,0)`; if (M.w2) t2.style.transform = `translate3d(${((off2 % M.w2) - M.w2).toFixed(1)}px,0,0)`;
   }
   // manifesto: acende palavra por palavra
-  if (perto(M.man, y)) { const mp = clamp((y - M.man.t) / (M.man.h - H)), n = wordEls.length; if (muda('man', mp)) wordEls.forEach((s, i) => s.style.opacity = (reduce ? 1 : .12 + .88 * clamp(mp * 1.2 * n - i)).toFixed(3)); }
+  if (perto(M.man, y)) { const mp = emFila() ? clamp((y + H * .78 - M.man.t - H * .22) / (M.man.h - H * .3)) : clamp((y - M.man.t) / (M.man.h - H)), n = wordEls.length; if (muda('man', mp)) wordEls.forEach((s, i) => s.style.opacity = (reduce ? 1 : .12 + .88 * clamp(mp * 1.2 * n - i)).toFixed(3)); }
   // a janela cresce ao entrar
-  if (perto(M.frame, y, H)) { sm.frame += (clamp(1 - (M.frame.t - y - H * .1) / (H * .8)) - sm.frame) * k; if (muda('frame', sm.frame)) frame.style.transform = sm.frame > .999 ? 'none' : `scale(${(.9 + .1 * sm.frame).toFixed(4)})`; }
+  if (!emFila() && perto(M.frame, y, H)) { sm.frame += (clamp(1 - (M.frame.t - y - H * .1) / (H * .8)) - sm.frame) * k; if (muda('frame', sm.frame)) frame.style.transform = sm.frame > .999 ? 'none' : `scale(${(.9 + .1 * sm.frame).toFixed(4)})`; }
   // cartões empilhados: o de trás encolhe quando o próximo chega
-  if (!reduce && perto(M.vit, y)) { const g = H * .14; let acum = M.vit.t + 20; vcards.forEach((c, i) => { const hc = M.vtop[i], prox = acum + hc + g; const q = i === vcards.length - 1 ? 0 : clamp(1 - (prox - y - 90) / (hc * .9)); acum = prox; if (muda('v' + i, q, .002)) c.style.scale = q ? (1 - q * .055).toFixed(4) : 'none'; }); }
-  if (perto(M.proc, y, H * .5)) { sm.proc += (clamp((y - M.proc.t) / (M.proc.h - H)) - sm.proc) * k; rolaProcesso(sm.proc); }
+  if (!reduce && !emFila() && perto(M.vit, y)) { const g = H * .14; let acum = M.vit.t + 20; vcards.forEach((c, i) => { const hc = M.vtop[i], prox = acum + hc + g; const q = i === vcards.length - 1 ? 0 : clamp(1 - (prox - y - 90) / (hc * .9)); acum = prox; if (muda('v' + i, q, .002)) c.style.scale = q ? (1 - q * .055).toFixed(4) : 'none'; }); }
+  if (emFila()) { if (perto(M.proc, y)) M.quad.forEach((m, i) => { if (!m || !perto(m, y)) return; const a = alvos[i], v = reduce ? 1 : clamp((y + H * .92 - m.t) / Math.max(H * .62, m.h * .95)); if (Math.abs(a.t - v) > .001) { a.t = v; anima(a, v); } }); }
+  else if (perto(M.proc, y, H * .5)) { sm.proc += (clamp((y - M.proc.t) / (M.proc.h - H)) - sm.proc) * k; rolaProcesso(sm.proc); }
   // lettering do contato se desenha e depois preenche
   if (perto(M.big, y, H * .4)) { sm.big += (clamp((y + H - M.big.t) / (H * .8)) - sm.big) * k; if (muda('big', sm.big)) { bigO.style.strokeDashoffset = 1 - clamp(sm.big / .8); bigS.style.opacity = clamp((sm.big - .75) / .25); } }
   if (lineLen) { sm.line += (clamp((y + H * .72 - M.flow.t) / M.flow.h) - sm.line) * k; if (muda('line', sm.line, .00004)) lineP.style.strokeDashoffset = (lineLen * (1 - sm.line)).toFixed(1); const fim = sm.line > .994; if (antes.cauda !== fim) { antes.cauda = fim; $('#folha').classList.toggle('chegou', fim); } }
 }
 let rt; const remede = () => { clearTimeout(rt); rt = setTimeout(() => { if (APP.aberta) { APP.remedir = true; return; } buildLine(); mede(); }, 120); };
 ready.then(() => { buildLine(); mede(); new ResizeObserver(remede).observe(flow); requestAnimationFrame(loop); });
-let rz, larg = innerWidth; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (innerWidth !== larg || !isMobile()) { larg = innerWidth; placeHeroCopy(); placeTrash(); if (fb.style.display === 'block') fallback(); } remede(); }, 150); });
+let rz, larg = innerWidth; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (innerWidth !== larg || !isMobile()) { larg = innerWidth; if (emFila()) { frame.style.transform = 'none'; vcards.forEach(c => c.style.scale = 'none'); } passo = -1; placeHeroCopy(); placeTrash(); if (fb.style.display === 'block') fallback(); } remede(); }, 150); });
 APP.inicio = { irPara, mede: () => { buildLine(); mede(); }, frame, rolar };
 }

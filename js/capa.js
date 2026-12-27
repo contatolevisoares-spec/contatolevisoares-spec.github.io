@@ -19,6 +19,8 @@
     };
     requestAnimationFrame(anda);
   }
+  /* no celular os cortes passavam por cima do texto e do botão: lá a capa é sempre a 2D */
+  if (innerWidth < 760) return semVidro();
   let THREE;
   try {
     const teste = document.createElement('canvas'); if (!(teste.getContext('webgl2'))) throw new Error('sem WebGL2');

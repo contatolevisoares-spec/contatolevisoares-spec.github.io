@@ -13,7 +13,7 @@ const SETA = '<svg viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></svg>';
    ===================================================================== */
 function justifica(box) {
   const cs = getComputedStyle(box), w = Math.floor(box.getBoundingClientRect().width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)); if (w <= 0) return;
-  const vao = w < 600 ? 8 : 12, base = w < 600 ? 1.35 : w < 1000 ? 2 : 2.5, ritmo = w < 600 ? [1.2, .95, 1.4] : [1, 1.3, .74, 1.12];
+  const vao = w < 600 ? 8 : 12, base = w < 600 ? 1.2 : w < 1000 ? 2 : 2.5, ritmo = w < 600 ? [1, 1.6, 1.6] : [1, 1.3, .74, 1.12];
   let lin = [], soma = 0, r = 0;
   const fecha = fim => {
     const alvo = base * ritmo[r++ % ritmo.length]; let alt = (w - vao * (lin.length - 1)) / soma; if (fim && soma < alvo * .85) alt = Math.min(alt, w / alvo);
@@ -183,7 +183,7 @@ const acha = k => k.startsWith('projeto-') ? (projeto(k.slice(8)) ? paginaProjet
 const FIXAS = ['portfolio', 'ilustracoes', 'sobre'];
 function abas(k, p) {
   const proj = k.startsWith('projeto-');
-  $('#jAbas').innerHTML = `<a class="tab" href="#trabalhos"><span>${STAR}</span>área de trabalho</a>` + FIXAS.map(x => `<a class="tab${x === k ? ' on' : ''}" href="#${x}"${x === k ? ' aria-current="page"' : ''}>${PAG[x].aba}</a>`).join('') + (proj ? `<a class="tab on" href="#${k}" aria-current="page">${esc(p.aba)}</a>` : '');
+  $('#jAbas').innerHTML = `<a class="tab" data-volta href="#trabalhos"><span>${STAR}</span>área de trabalho</a>` + FIXAS.map(x => `<a class="tab${x === k ? ' on' : ''}" href="#${x}"${x === k ? ' aria-current="page"' : ''}>${PAG[x].aba}</a>`).join('') + (proj ? `<a class="tab on" href="#${k}" aria-current="page">${esc(p.aba)}</a>` : '');
   const st = $('#jAbas .tab span'); st.style.cssText = 'width:13px;height:13px;color:var(--blue)'; $('#jUrl').textContent = `${S.dominio}/${k}`;
   const on = $('#jAbas .on'); if (on) $('#jAbas').scrollLeft = on.offsetLeft - 60;
 }

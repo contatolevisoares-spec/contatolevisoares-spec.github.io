@@ -17,10 +17,11 @@ function peca(k, j, tam) {
 function monta() {
   const w = fundo.clientWidth, hh = fundo.clientHeight; if (!w || (w === W && Math.abs(hh - H) < 120)) return; W = w; H = hh;
   const seus = $$('.seu', fundo).filter((_, i) => i % 2 === 0); fundo.replaceChildren(); filas = [];
-  const n = Math.max(4, Math.round(H / 190)), alt = H / n; let k = 0, j = 0;
+  /* no celular a primeira fileira passa livre acima do título, abaixo do menu */
+  const topo = W <= 900 ? 58 : 0, n = Math.max(4, Math.round(H / 190)), alt = (H - topo) / n; let k = 0, j = 0;
   for (let r = 0; r < n; r++) {
     const tam = Math.min(alt * .72, 135), vao = tam * 1.75, q = Math.ceil((W + vao) / vao), larg = q * vao, v = 13 + (r * 7) % 11, el = document.createElement('div');
-    el.className = 'cn-fila' + (r % 2 ? ' volta' : ''); el.style.cssText = `top:${alt * r + alt * .14}px;width:${larg * 2}px;height:${tam}px;--t:${(larg / v).toFixed(1)}s`;
+    el.className = 'cn-fila' + (r % 2 ? ' volta' : ''); el.style.cssText = `top:${topo + alt * r + (topo ? 6 : alt * .14)}px;width:${larg * 2}px;height:${tam}px;--t:${(larg / v).toFixed(1)}s`;
     const itens = [];
     for (let i = 0; i < q; i++, k++) {
       const [e, lado, j2] = peca(k, j, tam); j = j2; const x = i * vao, y = (k * 53) % 26 - 13; e.style.cssText += `;left:${x}px;top:${y}px;transform:rotate(${(k * 29) % 26 - 13}deg)`;
@@ -71,6 +72,7 @@ $('#solta').onclick = () => {
   const ms = reduce ? 0 : 1100, tela = W > 900 ? W * .34 : Math.max(8, W * .5 - w / 2), desl = f.el.getBoundingClientRect().left - b0.left + f.sentido * f.v * ms / 1000, x = ((tela - desl) % f.larg + f.larg) % f.larg, xf = Math.min(x, f.larg - w);
   const fica = document.createElement('div'); fica.className = 'cn-r seu'; fica.style.cssText = `width:${w}px;height:${hh}px;top:${(f.tam - hh) / 2}px`; fica.innerHTML = svg;
   const chega = () => { poe(f, fica, xf, w); recado.textContent = 'Pronto, seu rabisco entrou no fundo. Só você vê.'; };
+  if (W <= 900 && b0.top < -40) APP.inicio.rolar(b0.top + scrollY, .9);
   if (reduce) return chega();
   const voa = document.createElement('div'); voa.className = 'cn-voa seu'; voa.style.cssText = `width:${w}px;height:${hh}px`; voa.innerHTML = svg; secao.append(voa);
   const x0 = r.left - b0.left + (bb.x - m), y0 = r.top - b0.top + (bb.y - m), topo = parseFloat(f.el.style.top) + (f.tam - hh) / 2, x1 = tela + (xf - x);
