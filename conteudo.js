@@ -42,8 +42,12 @@ window.SITE = {
        medida     largura e altura do arquivo
        rosto      onde está o rosto na foto, em %: [centro na horizontal, centro na vertical, largura da cabeça]
        cor        fundo: 'lilas', 'coral', 'azul', 'lima', 'papel' ou 'noite'
-       forma      elemento gigante atrás: 'estrela', 'flor', 'sorriso', 'olho', 'coracao', 'broto', 'laco', 'balao'
-       rabisco    'coroa', 'fone', 'oculos', 'ideia', 'raios' ou nada
+       forma      elemento gigante atrás: 'estrela', 'sol', 'flor', 'sorriso', 'olho', 'coracao', 'broto', 'laco', 'balao'
+       rabisco    'coroa', 'fone', 'oculos', 'ideia', 'raios', 'clique', 'curtidas', 'brilhos' ou nada
+       lugarNota  onde a frase fica no computador, contado a partir do rosto
+       ajuste     muda o rabisco de lugar: [para o lado, para baixo, giro, tamanho]
+       tamanho e desvio        aumenta a foto e empurra para o lado no computador
+       tamanhoCel e desvioCel  a mesma coisa no celular
        nota       a frase escrita à mão do lado
        copias     true = mais duas cópias da foto, uma de cada lado
        firme      true = o elemento atrás não gira
@@ -54,9 +58,10 @@ window.SITE = {
     tempo: 5200,                        // milésimos de segundo em cada cartaz
     cartazes: [
       { foto: 'img/levi.webp', medida: [824, 1500], rosto: [47.9, 12.3, 33.4], cor: 'lilas', forma: 'estrela', rabisco: 'coroa', corRabisco: 'lima', nota: 'a coroa é desenhada, o resto é real', giro: -4 },
-      { foto: 'img/levi-reticula.webp', medida: [1300, 1594], rosto: [41.6, 20.6, 37.5], cor: 'coral', forma: 'flor', rabisco: 'oculos', corRabisco: 'az', nota: 'direto da gráfica', giro: 3 },
-      { foto: 'img/levi-figurinha.webp', medida: [874, 1550], rosto: [48.1, 13.5, 31.5], copias: true, inclina: -5, cor: 'azul', forma: 'coracao', firme: true, rabisco: 'raios', corRabisco: 'lima', nota: 'figurinha repetida', giro: -3 },
-      { foto: 'img/levi.webp', medida: [824, 1500], rosto: [47.9, 12.3, 33.4], cor: 'noite', forma: 'olho', firme: true, rabisco: 'fone', corRabisco: 'coral', nota: 'ouvindo o seu briefing', giro: 2 }
+      { foto: 'img/levi-tesoura.webp', medida: [1392, 1631], rosto: [50, 36.4, 58.8], tamanho: 1.3, tamanhoCel: 1.1, inclina: 4, cor: 'coral', forma: 'flor', rabisco: 'oculos', ajuste: [0, -5, 4, .96], corRabisco: 'az', corLetra: 'var(--az)', nota: 'recortado à mão', giro: 3 },
+      { foto: 'img/levi-camera.webp', medida: [1369, 977], rosto: [39.8, 25.2, 32], cor: 'azul', forma: 'olho', firme: true, tamanho: 1.24, desvio: -3, tamanhoCel: .97, desvioCel: -14, lugarNota: [-1, .18], rabisco: 'clique', ajuste: [2, 8, 0, .92], corRabisco: 'lima', nota: 'sempre de olho', giro: -3 },
+      { foto: 'img/levi-perfil.webp', medida: [950, 1398], rosto: [66.7, 22, 54.7], tamanho: .95, copias: true, inclina: -4, cor: 'lima', forma: 'coracao', firme: true, rabisco: 'curtidas', ajuste: [-14, 13, -6, .62], corRabisco: 'az', lugarNota: [1.05, -.52], nota: 'figurinha repetida', giro: 3 },
+      { foto: 'img/levi-bone.webp', medida: [1019, 1358], rosto: [53.9, 39.3, 29.7], tamanho: .86, desvio: 2, cor: 'noite', forma: 'sol', corForma: 'coral', corLetra: 'var(--lima)', rabisco: 'brilhos', ajuste: [2, 14, 0, .84], corRabisco: 'lima', lugarNota: [1.6, -.3], nota: 'luz boa não se desperdiça', giro: 2 }
     ],
     eyebrow: 'Design gráfico · UI/UX · Identidade visual',
     titulo: 'Marcas impossíveis de ignorar. Do logo ao feed.',
@@ -157,6 +162,36 @@ window.SITE = {
     { img: null, nome: 'Tela de aplicativo', tipo: ['Telas'], formato: 4 / 5 }
   ],
 
+  /* ---------- Arte para medicina (página própria, em #medicina) ----------
+     posts: cada um com img, nome e area. Entram aqui e também no Portfólio.
+       modelo: { img: 'img/med-post-01.jpg', nome: 'Post sobre pressão alta', area: 'Cardiologia' }
+     carrosseis: as telas na ordem. Aparecem coladas, como no Instagram.
+       modelo: { nome: 'Sinais de alerta', area: 'Neurologia', telas: ['img/med-c1-1.jpg', 'img/med-c1-2.jpg'] }
+     especialidades: os desenhos da página. Pode tirar, trocar a frase ou mudar a cor. */
+  medicina: {
+    titulo: 'Medicina',
+    texto: 'Posts, carrosséis e campanhas para médicos, clínicas e consultórios. Informação séria, sem cara de folheto de sala de espera.',
+    posts: [
+      { img: null, nome: 'Post educativo' },
+      { img: null, nome: 'Apresentação do médico' },
+      { img: null, nome: 'Campanha de prevenção' },
+      { img: null, nome: 'Dúvida de paciente' }
+    ],
+    carrosseis: [
+      { nome: 'Carrossel explicativo', telas: [null, null, null, null, null] }
+    ],
+    especialidades: [
+      { nome: 'Cardiologia', desenho: 'cardio', cor: 'coral', frase: 'tum, tum' },
+      { nome: 'Neurologia', desenho: 'cerebro', cor: 'lilas', frase: 'pensa comigo' },
+      { nome: 'Oftalmologia', desenho: 'olho', cor: 'lima', frase: 'tá vendo?' },
+      { nome: 'Ortopedia', desenho: 'osso', cor: 'pr', frase: 'firme e forte' },
+      { nome: 'Pneumologia', desenho: 'pulmao', cor: 'papel', frase: 'respira' },
+      { nome: 'Dermatologia', desenho: 'gota', cor: 'lima', frase: 'passa protetor' },
+      { nome: 'Pediatria', desenho: 'urso', cor: 'coral', frase: 'nem doeu' },
+      { nome: 'Clínica geral', desenho: 'esteto', cor: 'lilas', frase: 'pode entrar' }
+    ]
+  },
+
   /* ---------- Ilustrações: o caderno ----------
      estudo = o rascunho (página da esquerda) · final = o desenho pronto (página da direita).
      Vertical funciona melhor, por volta de 1600 x 2000. */
@@ -198,7 +233,9 @@ window.SITE = {
   /* modelo: { texto: 'O que o cliente disse.', nome: 'Nome', cargo: 'Fundadora', empresa: 'Marca', foto: 'img/cliente.jpg' } */
   depoimentos: [],
 
-  /* ---------- Sobre mim ---------- */
+  /* ---------- Sobre mim ----------
+     perfil: a foto redonda. foto recortada, cor do fundo e o elemento que gira atrás. */
+  perfil: { foto: 'img/levi-avatar.webp', cor: 'lilas', forma: 'estrela' },
   frase: 'Designer gráfico em Fortaleza (CE), formado em efeitos visuais.',
   sobre: [
     'Oi, eu sou o Levi.',
@@ -211,8 +248,29 @@ window.SITE = {
   experiencias: [],
   formacao: ['Efeitos visuais'],
   /* modelo: { img: 'img/feed-01.jpg', legenda: 'O que tem na foto', album: 'dia a dia' }
-     álbuns: trabalho, dia a dia, bastidores, rolê, inspiração */
-  fotos: [],
+     A ordem da lista é a ordem do feed.
+     álbuns: trabalho, dia a dia, bastidores, rolê, inspiração. Viram os destaques do perfil.
+     foco        o ponto da foto que não pode ser cortado no quadrado, em '50% 30%'
+     soDestaque  true = aparece só no destaque, não no feed */
+  fotos: [
+    { img: 'img/feed-mural-bone.webp', legenda: 'Boné, mural e luz boa.', album: 'rolê' },
+    { img: 'img/feed-gato.webp', legenda: 'Julgando o meu layout.', album: 'dia a dia', foco: '50% 44%' },
+    { img: 'img/feed-mural-violao.webp', legenda: 'Parede que canta.', album: 'inspiração' },
+    { img: 'img/feed-olhando.webp', legenda: 'Conferindo o ângulo.', album: 'dia a dia' },
+    { img: 'img/feed-praia.webp', legenda: 'Areia, vento e nenhum briefing.', album: 'rolê' },
+    { img: 'img/feed-sinuca.webp', legenda: 'Mirando no canto.', album: 'rolê', foco: '26% 50%' },
+    { img: 'img/feed-mural-de-lado.webp', legenda: 'De olho na cor.', album: 'inspiração' },
+    { img: 'img/feed-espelho.webp', legenda: 'Autorretrato de perfil.', album: 'dia a dia', foco: '46% 50%' },
+    { img: 'img/feed-praca.webp', legenda: 'Cor até na praça.', album: 'inspiração' },
+    { img: 'img/feed-conchas.webp', legenda: 'Eu, dentro do espelho de conchas.', album: 'inspiração' },
+    { img: 'img/feed-perfil.webp', legenda: 'De lado também sou eu.', album: 'dia a dia' },
+    { img: 'img/feed-mural-sol.webp', legenda: 'Azul com laranja funciona sempre.', album: 'rolê' },
+    { img: 'zeuszast-sacolas', legenda: 'ZeusZast, sacolas.', album: 'trabalho', soDestaque: true },
+    { img: 'usetise-foto', legenda: 'UseTise, campanha.', album: 'trabalho', soDestaque: true },
+    { img: 'ecobloom-embalagem', legenda: 'EcoBloom, embalagem.', album: 'trabalho', soDestaque: true },
+    { img: 'melina-caixa', legenda: 'Melina Rio, caixa.', album: 'trabalho', soDestaque: true },
+    { img: 'mxt-plastico', legenda: 'MXT Games, logo no plástico.', album: 'trabalho', soDestaque: true }
+  ],
 
   /* ---------- Ferramentas ---------- */
   ferramentas: [

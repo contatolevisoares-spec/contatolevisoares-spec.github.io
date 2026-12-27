@@ -59,9 +59,9 @@ const segue = (href, peq, grande, fundo, texto, extra) => `<a class="segue" href
 PAG.portfolio = {
   aba: 'portfólio', titulo: 'Portfólio',
   monta() {
-    const l = S.artes.filter(a => a.img || S.mostrarEspacos), comImg = l.filter(a => a.img), filtros = ['Tudo', ...['Marcas', 'Posts', 'Lettering', 'Telas'].filter(t => l.some(a => a.tipo.includes(t)))];
+    const med = (S.medicina?.posts || []).filter(a => a.img).map(a => ({ ...a, tipo: ['Posts', 'Medicina'] })), l = [...S.artes.filter(a => a.img || S.mostrarEspacos), ...med], comImg = l.filter(a => a.img), filtros = ['Tudo', ...['Marcas', 'Posts', 'Lettering', 'Telas'].filter(t => l.some(a => a.tipo.includes(t)))];
     let n = 0;
-    cont.innerHTML = `<div class="pg"><header class="cab"><h1 tabindex="-1">Portfólio</h1><div class="chips" role="group" aria-label="Filtrar">${filtros.map((f, i) => `<button type="button" data-f="${f}" class="${i ? '' : 'on'}" aria-pressed="${!i}">${f}</button>`).join('')}</div></header><div class="just" id="grade">${l.map(a => a.img ? pecaImg(a.img, a.nome, n++) : `<div class="peca" data-ar="${(a.formato || .8).toFixed(3)}">${vaga(a.nome, { Posts: '1080 x 1350', Telas: 'print da tela', Lettering: 'foto ou vetor' }[a.tipo[0]] || '')}</div>`).join('')}</div>${segue('#ilustracoes', 'também desenho', 'Ilustrações', 'var(--lilas)', '#0D0D10', desenho('lapis'))}</div>`;
+    cont.innerHTML = `<div class="pg"><header class="cab"><h1 tabindex="-1">Portfólio</h1><div class="chips" role="group" aria-label="Filtrar">${filtros.map((f, i) => `<button type="button" data-f="${f}" class="${i ? '' : 'on'}" aria-pressed="${!i}">${f}</button>`).join('')}${S.medicina ? '<a href="#medicina">Medicina</a>' : ''}</div></header><div class="just" id="grade">${l.map(a => a.img ? pecaImg(a.img, a.nome, n++) : `<div class="peca" data-ar="${(a.formato || .8).toFixed(3)}">${vaga(a.nome, { Posts: '1080 x 1350', Telas: 'print da tela', Lettering: 'foto ou vetor' }[a.tipo[0]] || '')}</div>`).join('')}</div>${S.medicina ? segue('#medicina', 'arte para médicos e clínicas', S.medicina.titulo, 'var(--az)', '#fff', desenho('cardio')) : ''}${segue('#ilustracoes', 'também desenho', 'Ilustrações', 'var(--lilas)', '#0D0D10', desenho('lapis'))}</div>`;
     const box = $('#grade'), els = [...box.children], solta = grade(box);
     box.onclick = e => { const p = e.target.closest('button.peca'); if (!p) return; const vis = els.filter(x => !x.hidden && x.matches('button')).map(x => +x.dataset.i); amplia(vis.map(i => comImg[i]), vis.indexOf(+p.dataset.i), p); };
     $('.chips', cont).onclick = e => {
@@ -71,6 +71,24 @@ PAG.portfolio = {
       if (reduce) return; els.forEach(x => { if (x.hidden) return; const a = antes.get(x), d = x.getBoundingClientRect(); if (d.top > innerHeight * 1.5) return; x.animate(a ? [{ transformOrigin: '0 0', transform: `translate(${a.left - d.left}px,${a.top - d.top}px) scale(${a.width / d.width},${a.height / d.height})` }, { transformOrigin: '0 0', transform: 'none' }] : [{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.2,.8,.2,1)' }); });
     };
     return solta;
+  }
+};
+
+/* =====================================================================
+   MEDICINA: posts, carrosséis e um desenho para cada especialidade
+   ===================================================================== */
+if (S.medicina) PAG.medicina = {
+  aba: 'medicina', titulo: S.medicina.titulo,
+  monta() {
+    const M = S.medicina, posts = M.posts.filter(p => p.img || S.mostrarEspacos), car = M.carrosseis.filter(c => c.telas.some(Boolean) || S.mostrarEspacos), lista = posts.filter(p => p.img); let n = 0;
+    const nomes = M.especialidades.length ? `<ul class="esp">${M.especialidades.map((e, i) => `<li class="e-${e.desenho}" style="${A.cor(e.cor)};--i:${i}">${desenho(e.desenho)}<b>${esc(e.frase)}</b><span>${esc(e.nome)}</span></li>`).join('')}</ul>` : '';
+    const grade2 = posts.length ? `<div class="medp">${posts.map(p => p.img ? `<button type="button" class="peca" data-i="${n++}" aria-label="Ampliar ${esc(p.nome)}">${img(p.img, { alt: p.nome, sizes: '(max-width:760px) 48vw, 24vw' })}<span class="rot">${esc(p.nome)}</span></button>` : `<div class="peca">${vaga(p.nome, '1080 x 1350')}</div>`).join('')}</div>` : '';
+    const tiras = car.map(c => `<figure class="tira"><figcaption><b>${esc(c.nome)}</b><span>${[c.area, `${c.telas.length} telas`].filter(Boolean).map(esc).join(' · ')}</span></figcaption><div class="telas" tabindex="0" role="group" aria-label="${esc(c.nome)}, ${c.telas.length} telas">${c.telas.map((t, i) => t ? img(t, { alt: `${c.nome}, tela ${i + 1}`, sizes: '(max-width:760px) 74vw, 380px' }) : `<div class="vaga"><b>tela ${i + 1}</b>${i ? '' : '<small>1080 x 1350, uma emenda na outra</small>'}</div>`).join('')}</div></figure>`).join('');
+    cont.innerHTML = `<div class="med"><header class="medt"><div class="medh"><svg class="ecg" viewBox="0 0 1600 300" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M0 170H470C500 170 506 140 526 140S552 170 576 170H624L650 196 700 26 748 276 780 170H840C866 170 880 122 906 122S944 170 970 170H1600"/></svg><h1 tabindex="-1">${esc(M.titulo)}</h1></div><p>${esc(M.texto)}</p></header>
+      ${lista.length ? grade2 + tiras + nomes : nomes + grade2 + tiras}
+      ${segue('#contato', 'cuida de gente?', 'Eu cuido da arte', 'var(--lima)', '#0D0D10', desenho('esteto'))}</div>`;
+    APP.comOlhos($('.esp', cont) || cont);
+    $('.medp', cont)?.addEventListener('click', e => { const b = e.target.closest('button.peca'); if (b) amplia(lista, +b.dataset.i, b); });
   }
 };
 
@@ -180,7 +198,7 @@ lenisJ?.stop();
 addEventListener('pointerdown', e => { veio = { x: e.clientX, y: e.clientY }; }, { capture: true, passive: true });
 
 const acha = k => k.startsWith('projeto-') ? (projeto(k.slice(8)) ? paginaProjeto(projeto(k.slice(8))) : null) : PAG[k] || null;
-const FIXAS = ['portfolio', 'ilustracoes', 'sobre'];
+const FIXAS = ['portfolio', 'medicina', 'ilustracoes', 'sobre'].filter(k => k !== 'medicina' || S.medicina);
 function abas(k, p) {
   const proj = k.startsWith('projeto-');
   $('#jAbas').innerHTML = `<a class="tab" data-volta href="#trabalhos"><span>${STAR}</span>área de trabalho</a>` + FIXAS.map(x => `<a class="tab${x === k ? ' on' : ''}" href="#${x}"${x === k ? ' aria-current="page"' : ''}>${PAG[x].aba}</a>`).join('') + (proj ? `<a class="tab on" href="#${k}" aria-current="page">${esc(p.aba)}</a>` : '');
@@ -242,12 +260,12 @@ function volta() {
   fecha();
 }
 $('#jFecha').onclick = $('#jVolta').onclick = volta;
-addEventListener('keydown', e => { if (e.key === 'Escape' && APP.aberta && !ver.open && !$('#dlg').open && !e.defaultPrevented) volta(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && APP.aberta && !$('dialog[open]') && !e.defaultPrevented) volta(); });
 addEventListener('popstate', () => rota(false)); addEventListener('hashchange', () => rota(false));
 
 /* menu do celular */
 const menu = $('#menu');
-menu.innerHTML = `<button class="mx" aria-label="Fechar menu">×</button>${[['#portfolio', 'Portfólio', 'flor', 'az'], ['#ilustracoes', 'Ilustrações', 'lapis', 'coral'], ['#sobre', 'Sobre mim', 'sorriso', 'lilas'], ['#trabalhos', 'Trabalhos', 'janela', 'az'], ['#servicos', 'Serviços', 'olho', 'lilas'], ['#processo', 'Processo', 'seta', 'coral']].map(([l, t, k, c]) => `<a href="${l}"><span style="color:${CT[c][0]}">${desenho(k).replace('class="s"', 'class="s" style="--d:var(--bg)"')}</span>${t}</a>`).join('')}<a class="pill" href="#contato">Falar comigo</a>`;
+menu.innerHTML = `<button class="mx" aria-label="Fechar menu">×</button>${[['#portfolio', 'Portfólio', 'flor', 'az'], ...(S.medicina ? [['#medicina', 'Medicina', 'cardio', 'coral']] : []), ['#ilustracoes', 'Ilustrações', 'lapis', 'az'], ['#sobre', 'Sobre mim', 'sorriso', 'lilas'], ['#trabalhos', 'Trabalhos', 'janela', 'az'], ['#servicos', 'Serviços', 'olho', 'lilas'], ['#processo', 'Processo', 'seta', 'coral']].map(([l, t, k, c]) => `<a href="${l}"><span style="color:${CT[c][0]}">${desenho(k).replace('class="s"', 'class="s" style="--d:var(--bg)"')}</span>${t}</a>`).join('')}<a class="pill" href="#contato">Falar comigo</a>`;
 $('#menuBtn').onclick = () => menu.showModal(); $('.mx', menu).onclick = () => menu.close();
 
 APP.rota = rota; APP.volta = volta;

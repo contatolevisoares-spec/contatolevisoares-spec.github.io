@@ -273,7 +273,7 @@ $$('.tab[data-page]').forEach(t => t.addEventListener('click', () => {
 const seta = '<i><svg viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></svg></i>';
 const DEST = feitos.filter(p => p.destaque);
 $('#vitrine').innerHTML = DEST.map((p, i) => `<a class="vcard" href="#projeto-${p.id}" data-cursor="abrir" style="--fd:${p.fundo};--tx:${p.texto};--i:${i}"><div class="vt"><p class="vk">${esc(p.tipo)}</p><h3>${esc(p.nome)}</h3><p class="vs">${esc(p.sobre)}</p><span class="va">${seta}Abrir o projeto</span></div><div class="vi">${img(p.abre || p.capa, { alt: '', sizes: '(max-width:900px) 96vw, 58vw' })}</div></a>`).join('')
-  + `<div class="vtodos"><a class="pill" href="#portfolio">Ver o portfólio inteiro</a><a class="pill ghost" href="#ilustracoes">Abrir o caderno de ilustrações</a></div>`;
+  + `<div class="vtodos"><a class="pill" href="#portfolio">Ver o portfólio inteiro</a>${S.medicina ? '<a class="pill ghost" href="#medicina">Arte para medicina</a>' : ''}<a class="pill ghost" href="#ilustracoes">Abrir o caderno de ilustrações</a></div>`;
 const vcards = $$('.vcard');
 
 /* =====================================================================
