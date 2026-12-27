@@ -34,7 +34,7 @@ function heroLayout(W, H) {
   lt.h = lt.w * B.LOGO_H / B.LOGO_W;
   ui.y = lt.y + lt.h + (small ? 18 : 30);
   me.w = me.h * 824 / 1500; me.x = star.cx - me.w / 2; me.y = PH - me.h;
-  return { W, H, small, mx, mtop, mbot, PW, PH, star, let: lt, me, ui, compact: !small && PH < 640 };
+  return { W, H, small, mx, mtop, mbot, PW, PH, star, let: lt, me, ui, compact: !small && (PH < 640 || H > W * 1.05) };
 }
 function themeColors() { const n = root.dataset.mode === 'night'; return { night: n, ink: n ? '#F2F2EE' : '#0D0D10', inv: n ? '#17171B' : '#F1F1EC', soft: n ? '#9D9DA4' : '#5A5A61', face: n ? '#141417' : '#F3F3EF' }; }
 function starXform(ctx, s, base) { const k = 2 * s.R / B.STAR_W; ctx.setTransform(base[0] * k, 0, 0, base[0] * k, base[0] * (s.cx - B.STAR_W / 2 * k) + base[1], base[0] * (s.cy - B.STAR_H / 2 * k) + base[2]); }
@@ -57,7 +57,11 @@ function drawArt(ctx, L, dpr, opaque, ox = 0, oy = 0) {
   ctx.fillStyle = c.soft; ctx.font = '800 12px Urbanist, sans-serif'; if ('letterSpacing' in ctx) ctx.letterSpacing = '1.4px';
   const p = 22, up = t => t.toUpperCase();
   ctx.textAlign = 'left'; ctx.fillText(up(`${S.nome} · designer gráfico`), p, p + 10);
-  if (!L.small) { ctx.textAlign = 'right'; ctx.fillText(up(S.cidade), PW - p, p + 10); ctx.fillStyle = '#2552FF'; ctx.fillText(up(AGENDA), PW - p, PH - p); }
+  if (!L.small) { ctx.textAlign = 'right'; ctx.fillText(up(S.cidade), PW - p, p + 10); ctx.fillStyle = '#2552FF'; 
+    /* em telas mais quadradas a cadeira cobriria a agenda, então ela sobe para baixo da cidade */
+    const cobre = PW - p - ctx.measureText(up(AGENDA)).width < L.me.x + L.me.w * .97;
+    ctx.fillText(up(AGENDA), PW - p, cobre ? p + 30 : PH - p);
+  }
 }
 
 /* as quatro artes que ficam atrás do vidro, em volta do Levi */
